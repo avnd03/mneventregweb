@@ -189,34 +189,6 @@ router.post('/registrations', (req, res, next) => {
       }
 
       const registrationCode = generateRegistrationCode();
-      const accommodationRequired = body.accommodationRequired === 'Yes' ? 'Yes' : 'No';
-      const pickupDropRequired = body.pickupDropRequired === 'Yes' ? 'Yes' : 'No';
-      const accFromDate =
-        accommodationRequired === 'Yes' && body.accommodationFromDate
-          ? String(body.accommodationFromDate).trim()
-          : null;
-      const accFromTime =
-        accommodationRequired === 'Yes' && body.accommodationFromTime
-          ? String(body.accommodationFromTime).trim()
-          : null;
-      const accToDate =
-        accommodationRequired === 'Yes' && body.accommodationToDate
-          ? String(body.accommodationToDate).trim()
-          : null;
-      const accToTime =
-        accommodationRequired === 'Yes' && body.accommodationToTime
-          ? String(body.accommodationToTime).trim()
-          : null;
-
-      if (
-        accommodationRequired === 'Yes' &&
-        (!accFromDate || !accFromTime || !accToDate || !accToTime)
-      ) {
-        return res.status(400).json({
-          error:
-            'Please provide From Date, From Time, To Date, and To Time when Accommodation is required.',
-        });
-      }
 
       const yearsExp = Math.max(0, parseInt(body.yearsOfExperience || '0', 10) || 0);
 
@@ -230,10 +202,8 @@ router.post('/registrations', (req, res, next) => {
           address_line_1, address_line_2, city, state, country, post_code,
           email, phone, mobile, whatsapp,
           titles_awards, notable_performances, video_links,
-          accommodation_required, accommodation_from_date, accommodation_from_time,
-          accommodation_to_date, accommodation_to_time, pickup_drop_required,
           message, declaration_accepted, terms_accepted
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           registrationCode,
           String(body.name).trim(),
@@ -258,12 +228,6 @@ router.post('/registrations', (req, res, next) => {
           body.titlesAwards ? String(body.titlesAwards).trim() : null,
           body.notablePerformances ? String(body.notablePerformances).trim() : null,
           body.videoLinks ? String(body.videoLinks).trim() : null,
-          accommodationRequired,
-          accFromDate,
-          accFromTime,
-          accToDate,
-          accToTime,
-          pickupDropRequired,
           body.message ? String(body.message).trim() : null,
           1,
           1,

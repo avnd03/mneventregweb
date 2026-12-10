@@ -37,12 +37,6 @@ async function generateRegistrationsExcel(submissions, eventName = 'Bharathanaty
     { header: 'Titles & Awards', key: 'titles_awards', width: 30 },
     { header: 'Notable Performances', key: 'notable_performances', width: 30 },
     { header: 'Video Links', key: 'video_links', width: 30 },
-    { header: 'Accommodation', key: 'accommodation_required', width: 15 },
-    { header: 'Accomm. From Date', key: 'accommodation_from_date', width: 16 },
-    { header: 'Accomm. From Time', key: 'accommodation_from_time', width: 16 },
-    { header: 'Accomm. To Date', key: 'accommodation_to_date', width: 16 },
-    { header: 'Accomm. To Time', key: 'accommodation_to_time', width: 16 },
-    { header: 'Pickup/Drop', key: 'pickup_drop_required', width: 14 },
     { header: 'Message', key: 'message', width: 30 },
     { header: 'Declaration', key: 'declaration_accepted', width: 14 },
     { header: 'Terms Accepted', key: 'terms_accepted', width: 16 },
@@ -114,12 +108,6 @@ async function generateRegistrationsExcel(submissions, eventName = 'Bharathanaty
       titles_awards: sub.titles_awards || '',
       notable_performances: sub.notable_performances || '',
       video_links: sub.video_links || '',
-      accommodation_required: sub.accommodation_required,
-      accommodation_from_date: sub.accommodation_from_date || '',
-      accommodation_from_time: sub.accommodation_from_time || '',
-      accommodation_to_date: sub.accommodation_to_date || '',
-      accommodation_to_time: sub.accommodation_to_time || '',
-      pickup_drop_required: sub.pickup_drop_required || 'No',
       message: sub.message || '',
       declaration_accepted: sub.declaration_accepted ? 'Accepted' : 'No',
       terms_accepted: sub.terms_accepted ? 'Accepted' : 'No',
@@ -324,13 +312,6 @@ function generateSubmissionPdf(submission, eventName = 'Natya Kala Utsav - Bhara
     // Section 5, 6 & 7
     sectionTitle('Section 5, 6 & 7 - Special Requests, Terms & Declaration');
     drawField('Accommodation Required', submission.accommodation_required);
-    if (submission.accommodation_required === 'Yes') {
-      drawField(
-        'Accommodation Period',
-        `From ${submission.accommodation_from_date || '—'} ${submission.accommodation_from_time || ''} To ${submission.accommodation_to_date || '—'} ${submission.accommodation_to_time || ''}`
-      );
-    }
-    drawField('Pickup/Drop Required', submission.pickup_drop_required || 'No');
     drawField('Message', submission.message);
     drawField('Declaration', submission.declaration_accepted ? 'Confirmed: Given details are true' : 'Not accepted');
     drawField('Terms & Conditions', submission.terms_accepted ? 'Read & Agreed' : 'Not accepted');

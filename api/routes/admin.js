@@ -154,7 +154,7 @@ router.get('/submissions/:id/pdf', async (req, res, next) => {
     }
     const [submission] = await hydrateSubmissions(db, rows);
     const [settingsRows] = await db.query('SELECT event_name FROM settings WHERE id = 1');
-    const eventName = settingsRows[0]?.event_name || 'Natya Kala Utsav';
+    const eventName = settingsRows[0]?.event_name || 'Mayuranatiyanjali 2027';
 
     const pdfBuffer = await generateSubmissionPdf(submission, eventName, UPLOAD_ROOT);
     res.setHeader('Content-Type', 'application/pdf');
@@ -348,7 +348,7 @@ router.get('/settings', async (req, res, next) => {
     const s = rows[0] || {};
     res.json({
       settings: {
-        event_name: s.event_name || 'Natya Kala Utsav - Bharathanatyam Dance Event',
+        event_name: s.event_name || 'Mayuranatiyanjali 2027',
         recaptcha_enabled: Boolean(s.recaptcha_enabled),
         recaptcha_site_key: s.recaptcha_site_key || '',
         recaptcha_secret_key: s.recaptcha_secret_key || '',
@@ -358,7 +358,7 @@ router.get('/settings', async (req, res, next) => {
         smtp_secure: Boolean(s.smtp_secure),
         smtp_user: s.smtp_user || '',
         smtp_pass: s.smtp_pass || '',
-        smtp_from_name: s.smtp_from_name || 'Natya Kala Utsav',
+        smtp_from_name: s.smtp_from_name || 'Mayuranatiyanjali 2027',
         smtp_from_email: s.smtp_from_email || '',
       },
     });
@@ -387,7 +387,7 @@ router.put('/settings', requireAdmin, async (req, res, next) => {
         smtp_from_email = ?
       WHERE id = 1`,
       [
-        String(b.event_name || 'Natya Kala Utsav - Bharathanatyam Dance Event').trim(),
+        String(b.event_name || 'Mayuranatiyanjali 2027').trim(),
         b.recaptcha_enabled ? 1 : 0,
         String(b.recaptcha_site_key || '').trim(),
         String(b.recaptcha_secret_key || '').trim(),
