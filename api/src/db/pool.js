@@ -29,16 +29,7 @@ function getPool() {
   return pool;
 }
 
-async function ensureColumn(db, tableName, columnName, definition) {
-  const [cols] = await db.query(
-    `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
-     WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ? AND COLUMN_NAME = ?`,
-    [DB_CONFIG.database, tableName, columnName]
-  );
-  if (cols.length === 0) {
-    await db.query(`ALTER TABLE \`${tableName}\` ADD COLUMN \`${columnName}\` ${definition}`);
-  }
-}
+
 
 async function initDatabase() {
   if (initialized) return;
