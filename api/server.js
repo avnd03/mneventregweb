@@ -22,7 +22,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use('/uploads', express.static(UPLOAD_ROOT));
 
-app.get('/api/health', async (req, res) => {
+app.get('/health', async (req, res) => {
   try {
     if (!isDbInitialized()) {
       await initDatabase();
@@ -36,7 +36,7 @@ app.get('/api/health', async (req, res) => {
 });
 
 // Ensure schema is initialized before API routes if MySQL came up after server boot
-app.use('/api', async (req, res, next) => {
+app.use('/', async (req, res, next) => {
   if (req.path === '/health' || isDbInitialized()) {
     return next();
   }
@@ -50,9 +50,9 @@ app.use('/api', async (req, res, next) => {
   }
 });
 
-app.use('/api/public', publicRoutes);
-app.use('/api/auth', authRoutes);
-app.use('/api/admin', adminRoutes);
+app.use('/public', publicRoutes);
+app.use('/auth', authRoutes);
+app.use('/admin', adminRoutes);
 
 app.use((err, req, res, next) => {
   console.error('Unhandled API error:', err);
