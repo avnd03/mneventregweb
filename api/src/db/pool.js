@@ -19,6 +19,7 @@ function getPool() {
   if (!pool) {
     pool = mysql.createPool({
       ...DB_CONFIG,
+      allowPublicKeyRetrieval: true,
       waitForConnections: true,
       connectionLimit: 10,
       queueLimit: 0,
