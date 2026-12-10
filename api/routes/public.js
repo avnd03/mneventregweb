@@ -17,8 +17,8 @@ const CATEGORIES = ['Solo', 'Duet', 'Group'];
 
 function generateRegistrationCode() {
   const year = new Date().getFullYear();
-  const suffix = crypto.randomBytes(3).toString('hex').toUpperCase();
-  return `NATYA-${year}-${suffix}`;
+  const suffix = crypto.randomBytes(4).toString('hex').toUpperCase();
+  return `MN2027-${suffix}`;
 }
 
 router.get('/config', async (req, res, next) => {
